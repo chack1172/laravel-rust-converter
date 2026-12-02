@@ -9,13 +9,14 @@ Convert the source application according to `.laravel-rust-converter/plan.md` an
 
 ## Preconditions
 
-Require both artifacts. If either is missing or stale, run `laravel-rust-analysis` and `laravel-rust-plan` instead of starting implementation.
+Require `preflight.md`, `analysis.md` and `plan.md` in `.laravel-rust-converter/`. If any is missing or stale, run the matching skill instead of starting implementation. Treat the analysis and plan as stale when the `laravel-rust` version in `Cargo.lock` differs from the one they were made against.
 
 Before editing:
 
 - confirm source and destination roots
 - verify source files are not being overwritten without a backup
-- inspect the exact Rust API in the live documentation
+- inspect the exact Rust API in the bundled docs (`<docs>/<slug>.md`), following the precedence in `laravel-rust-preflight`
+- follow the destination's `AGENTS.md` and the `.agents/skills/` skill for the area being converted
 - preserve existing frontend source unless the plan says otherwise
 
 ## Implementation workflow
@@ -23,7 +24,7 @@ Before editing:
 Work in plan batches. After every batch:
 
 1. format the Rust code
-2. run the Rust compiler or narrow test command
+2. run the build or narrow test command recorded in the preflight artifact (native or Docker)
 3. fix only failures caused by that batch
 4. update `.laravel-rust-converter/progress.md`
 5. add or update a migration checklist item
@@ -95,7 +96,7 @@ Read inertia, views, templates, head, and the matching PHP frontend/Vite/Blade d
 
 ### Communication and utilities
 
-- port mail, notifications, filesystem, HTTP client, cache, files, dates, strings, and feature flags only from live docs
+- port mail, notifications, filesystem, HTTP client, cache, files, dates, strings, and feature flags only from the bundled docs
 - replace PHP package calls with Rust crates only after checking licensing and API compatibility
 - preserve external side effects and idempotency
 
@@ -137,7 +138,7 @@ Report:
 
 - destination root
 - number and category of source items converted
-- documentation pages verified
+- `laravel-rust` version and documentation pages verified
 - test/build commands run
 - known differences
 - unsupported features

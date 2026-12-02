@@ -71,7 +71,7 @@ The plan must account for the Rust Laravel application layout and startup flow:
 - frontend assets and Inertia or views
 - console commands
 
-Read `/rust/docs/0.x/installation.md`, `/rust/docs/0.x/development.md`, `/rust/docs/0.x/structure.md`, and `/rust/docs/0.x/configuration.md` before finalizing the scaffold decisions.
+Read the bundled `<docs>/installation.md`, `<docs>/development.md`, `<docs>/structure.md`, and `<docs>/configuration.md`, plus the destination's `AGENTS.md` and `.agents/skills/`, before finalizing the scaffold decisions. Use the build and test commands recorded in `.laravel-rust-converter/preflight.md` (native or Docker) for every verification gate.
 
 ## Verification gates
 
